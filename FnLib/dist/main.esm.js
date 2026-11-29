@@ -161,6 +161,30 @@ class FnLib__Bit {
 
 // src/fn_lib__combinatorics.js
 class FnLib__Combinatorics {
+  static permutations(values, lazy = false) {
+    const arr = [...values];
+    function* generate() {
+      const n = arr.length;
+      if (n === 0)
+        return;
+      const c = new Array(n).fill(0);
+      yield arr.slice();
+      let i = 0;
+      while (i < n) {
+        if (c[i] < i) {
+          const swap_index = i % 2 === 0 ? 0 : c[i];
+          [arr[swap_index], arr[i]] = [arr[i], arr[swap_index]];
+          yield arr.slice();
+          c[i]++;
+          i = 0;
+        } else {
+          c[i] = 0;
+          i++;
+        }
+      }
+    }
+    return lazy ? generate() : [...generate()];
+  }
   static encodePermutation(arr) {
     if (arr.length > 18)
       throw new RangeError("Permutation size cannot exceed 18");
