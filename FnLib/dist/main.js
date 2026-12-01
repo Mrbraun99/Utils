@@ -124,6 +124,27 @@
     static some(arr, fn) {
       return arr.some((row, y) => row.some((value, x) => fn(value, x, y, arr)));
     }
+    static transpose(arr) {
+      return this.create({ x: this.getSizeY(arr), y: this.getSizeX(arr) }, (x, y) => arr[x][y]);
+    }
+    static rotate(arr, angle) {
+      const size_x = this.getSizeX(arr);
+      const size_y = this.getSizeY(arr);
+      switch (angle) {
+        case 90:
+        case -270: {
+          return this.create({ x: size_y, y: size_x }, (x, y) => arr[size_y - 1 - x][y]);
+        }
+        case 180:
+        case -180: {
+          return this.create({ x: size_x, y: size_y }, (x, y) => arr[size_y - 1 - y][size_x - 1 - x]);
+        }
+        case -90:
+        case 270: {
+          return this.create({ x: size_y, y: size_x }, (x, y) => arr[x][size_x - 1 - y]);
+        }
+      }
+    }
   }
 
   // src/fn_lib__bit.js
