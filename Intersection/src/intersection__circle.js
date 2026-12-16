@@ -15,8 +15,4 @@ export class Intersection__Circle {
 		this._instance.radius = radius;
 		return this._instance;
 	}
-
-	static point(pos, radius, x, y) {
-		return Intersection__Point.circle(x, y, pos, radius);
-	}
 }

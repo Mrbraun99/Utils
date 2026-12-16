@@ -1,4 +1,5 @@
 import { Intersection__Point } from "./intersection__point.js";
+import { Intersection__Line } from "./intersection__line.js";
 
 export class Intersection__Rect {
 	static _instance = {
@@ -10,6 +11,10 @@ export class Intersection__Rect {
 		point(x, y) {
 			return Intersection__Point.rect(x, y, this.pos, this.size, this.rotation, this.anchor);
 		},
+
+		line(p1, p2, details = false) {
+			return Intersection__Line.rect(p1, p2, this.pos, this.size, this.rotation, this.anchor, details);
+		},
 	};
 
 	static instance(pos, size, rotation = 0, anchor = { x: 0.5, y: 0.5 }) {
@@ -18,9 +23,5 @@ export class Intersection__Rect {
 		this._instance.rotation = rotation;
 		this._instance.anchor = anchor;
 		return this._instance;
-	}
-
-	static point(pos, size, rotation = 0, anchor = { x: 0.5, y: 0.5 }, x, y) {
-		return Intersection__Point.rect(x, y, pos, size, rotation, anchor);
 	}
 }

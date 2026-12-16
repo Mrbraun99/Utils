@@ -1,5 +1,5 @@
 {
   "scripts": {
-    "release": "bun build ./src/main.js --outfile ./dst/main.js --target browser --format=iife"
+    "release": "bun build ./src/main.js --outfile ./dst/main.js --target browser --format=iife && bun build ./src/intersection.js --outfile ./dst/main.esm.js --target browser --format=esm"
   }
 }

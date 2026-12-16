@@ -1,0 +1,36 @@
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Intersection/src/**"
+      - "Intersection/package.json"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build
+        working-directory: Intersection
+        run: bun run release
+
+      - name: Commit updated dst
+        run: |
+          git add Intersection/dst
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build Intersection dst"
+          git push
+
+      - name: Purge jsDelivr cache
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/Mrbraun99/Utils@main/Intersection/dst/main.js" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/Mrbraun99/Utils@main/Intersection/dst/main.esm.js" || true
