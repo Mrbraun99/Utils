@@ -3,6 +3,14 @@ export class FnLib__Math {
         return ((value % modulo) + modulo) % modulo;
     }
 
+    static wrapToPi(theta) {
+        return this.mod(theta + Math.PI, 2 * Math.PI) - Math.PI;
+    }
+
+    static toPolar(x, y) {
+        return { r: Math.hypot(x, y), theta: Math.atan2(y, x) };
+    }
+
     static random(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
     }
