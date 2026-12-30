@@ -45,7 +45,7 @@
           index_list.push(i);
         }
       }
-      return indexes ? { value: extreme, indexes: index_list } : extreme;
+      return indexes ? { "value": extreme, "indexes": index_list } : extreme;
     }
     static min(arr, fn = null, indexes = false) {
       return this._extreme(arr, fn, (a, b) => a < b, indexes);
@@ -116,7 +116,7 @@
           }
         }
       }
-      return indexes ? { value: extreme, indexes: index_list } : extreme;
+      return indexes ? { "value": extreme, "indexes": index_list } : extreme;
     }
     static min(arr, fn = null, indexes = false) {
       return this._extreme(arr, fn, (a, b) => a < b, indexes);
@@ -129,6 +129,21 @@
     }
     static some(arr, fn) {
       return arr.some((row, y) => row.some((value, x) => fn(value, x, y, arr)));
+    }
+    static findIndexes(arr, fn = null) {
+      if (fn == null)
+        fn = (x) => x;
+      const indexes = [];
+      const sizeX = this.getSizeX(arr);
+      const sizeY = this.getSizeY(arr);
+      for (let y = 0;y < sizeY; y++) {
+        for (let x = 0;x < sizeX; x++) {
+          if (fn(arr[y][x], x, y, arr)) {
+            indexes.push({ x, y });
+          }
+        }
+      }
+      return indexes;
     }
     static transpose(arr) {
       return this.create({ x: this.getSizeY(arr), y: this.getSizeX(arr) }, (x, y) => arr[x][y]);
@@ -263,7 +278,7 @@
     addEquation(equation = {}, equals = 0) {
       this.equations.push({ vars: new Map(Object.entries(equation)), equals });
     }
-    solve(epsilon = 0.000000001) {
+    solve(epsilon = 1e-9) {
       if (this.equations.length === 0) {
         return {};
       }
