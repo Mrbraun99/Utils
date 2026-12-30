@@ -54,6 +54,24 @@ export class FnLib__Array2D {
         return arr.some((row, y) => row.some((value, x) => fn(value, x, y, arr)));
     }
 
+    static findIndexes(arr, fn = null) {
+        if (fn == null) fn = x => x;
+
+        const indexes = [];
+        const sizeX = this.getSizeX(arr);
+        const sizeY = this.getSizeY(arr);
+
+        for (let y = 0; y < sizeY; y++) {
+            for (let x = 0; x < sizeX; x++) {
+                if (fn(arr[y][x], x, y, arr)) {
+                    indexes.push({ x: x, y: y });
+                }
+            }
+        }
+
+        return indexes;
+    }
+
     static transpose(arr) {
         return this.create({ x: this.getSizeY(arr), y: this.getSizeX(arr) }, (x, y) => arr[x][y]);
     }
